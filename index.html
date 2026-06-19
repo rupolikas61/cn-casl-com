@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>中国体育彩票 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f9e9cf 0%, #fbdcb0 40%, #f7cc9a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .page-wrapper {
+            max-width: 1080px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 主卡片容器 */
+        .main-card {
+            background: #ffffff;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px -12px rgba(150, 90, 30, 0.25), 0 8px 16px -6px rgba(0,0,0,0.05);
+            padding: 2rem 2.5rem 2.8rem;
+            backdrop-filter: blur(1px);
+            transition: box-shadow 0.2s;
+        }
+
+        /* 页面标题区 ———— 不套用传统 hero，采用目录感分割 */
+        .index-header {
+            border-bottom: 2px dashed #e9d1b0;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .index-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #6f4b2c;
+            background: linear-gradient(135deg, #8b5f38, #5f3d22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .index-header .sub-badge {
+            font-size: 0.95rem;
+            background: #f7eee4;
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            color: #7c583a;
+            border: 1px solid #eddccb;
+            font-weight: 450;
+        }
+
+        /* 网格布局：目录感 + 说明区 + 提示/相关信息 */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 2rem 1.8rem;
+            margin-bottom: 2.2rem;
+        }
+
+        /* 左侧主要说明区 */
+        .desc-area {
+            background: #fcf8f3;
+            border-radius: 28px;
+            padding: 1.5rem 1.8rem;
+            box-shadow: inset 0 1px 4px rgba(255,245,235,0.6), 0 4px 10px rgba(140, 90, 40, 0.06);
+        }
+
+        .desc-area h2 {
+            font-size: 1.4rem;
+            font-weight: 550;
+            color: #6f4b2c;
+            border-left: 6px solid #dfb58c;
+            padding-left: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .desc-area p {
+            color: #3f2d1d;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .desc-area p:last-of-type {
+            margin-bottom: 0.2rem;
+        }
+
+        .desc-area .link-sentence {
+            background: #f3ede7;
+            padding: 0.9rem 1.2rem;
+            border-radius: 18px;
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            color: #3f2c1b;
+            border: 1px solid #e5d4c2;
+        }
+
+        .desc-area a {
+            color: #b46f3a;
+            text-decoration: none;
+            font-weight: 550;
+            padding: 0.05rem 0.2rem;
+            border-radius: 8px;
+            transition: background 0.15s, color 0.2s;
+        }
+
+        .desc-area a:hover {
+            background: #e7cfb7;
+            color: #5b3a1d;
+        }
+
+        /* 右侧信息卡片区（提示 + 相关信息） */
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.3rem;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 1.3rem 1.5rem 1.5rem;
+            border: 1px solid #eddccb;
+            box-shadow: 0 4px 8px rgba(180, 120, 60, 0.06);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #6f482a;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .info-card h3::before {
+            content: "📌";
+            font-size: 1.1rem;
+            margin-right: 0.2rem;
+            opacity: 0.8;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #3b2b1d;
+            display: flex;
+            gap: 0.5rem;
+            align-items: baseline;
+        }
+
+        .info-card li::before {
+            content: "·";
+            color: #c39364;
+            font-weight: bold;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .info-card .highlight-tag {
+            background: #f5e2d0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 460;
+            color: #694628;
+            display: inline-block;
+            margin-left: 0.3rem;
+        }
+
+        /* 提示区 ———— 专属视觉 */
+        .notice-card {
+            background: #fffbf3;
+            border-left: 8px solid #dba97a;
+            border-radius: 18px;
+            padding: 1.1rem 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .notice-card .notice-title {
+            font-weight: 550;
+            color: #4b3520;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .notice-card p {
+            color: #40301e;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* 底部知识库场景 / faq 摘要  */
+        .bottom-extra {
+            margin-top: 1.2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            border-top: 1px solid #ebdacb;
+            padding-top: 1.8rem;
+        }
+
+        .scene-box {
+            background: #f7f0ea;
+            border-radius: 24px;
+            padding: 1.2rem 1.6rem;
+        }
+
+        .scene-box h4 {
+            font-weight: 550;
+            color: #5e3f27;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .scene-box p, .scene-box .faq-item {
+            font-size: 0.95rem;
+            color: #3e2d1c;
+            line-height: 1.6;
+        }
+
+        .faq-item {
+            margin-bottom: 0.6rem;
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed #dccabc;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 490;
+            color: #5e3f27;
+        }
+
+        .faq-a {
+            color: #5c4736;
+            margin-top: 0.1rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 780px) {
+            .main-card {
+                padding: 1.6rem 1.2rem;
+                border-radius: 36px;
+            }
+            .grid-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .bottom-extra {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .index-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .index-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+            .main-card {
+                padding: 1.2rem 0.8rem;
+                border-radius: 28px;
+            }
+            .desc-area {
+                padding: 1rem;
+            }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.1rem;
+            font-size: 0.85rem;
+            color: #5d4a35;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="main-card">
+        <!-- 目录感 header -->
+        <div class="index-header">
+            <h1>📖 知识库 · 中国体育彩票</h1>
+            <span class="sub-badge">信息指引 · 快速识别用途</span>
+        </div>
+
+        <!-- 核心区域：左说明 + 右提示/相关信息 -->
+        <div class="grid-layout">
+            <!-- 左侧：说明区／介绍 -->
+            <div class="desc-area">
+                <h2>这个网站是做什么的？</h2>
+                <p>如果你刚打开 <strong>cn-casl.com</strong>，想快速了解它的定位——这里主要围绕<a href="https://cn-casl.com">中国体育彩票</a>相关的信息内容，提供知识梳理、玩法说明、规则参考以及合规提示。不直接售票，不进行任何形式的投注引导。</p>
+                <p>你可以把这里当做一个<strong>轻量信息索引</strong>：从公益金分配、游戏类型介绍，到责任彩票的常识，适合想随手查阅基础资料的朋友。</p>
+                <div class="link-sentence">
+                    🔗 想直接了解官方发布？可前往 <a href="https://cn-casl.com">中国体育彩票</a> 浏览完整内容。
+                </div>
+            </div>
+
+            <!-- 右侧：提示区 + 相关信息 -->
+            <div class="info-stack">
+                <div class="info-card">
+                    <h3>相关信息</h3>
+                    <ul>
+                        <li>超级大乐透 · 游戏规则简述</li>
+                        <li>竞彩足球 / 篮球 基础术语</li>
+                        <li>即开型彩票“顶呱刮”分类</li>
+                        <li>公益金使用方向一览</li>
+                    </ul>
+                    <div style="margin-top: 12px; font-size:0.9rem; background:#f3ede6; border-radius: 40px; padding: 0.2rem 1rem; display:inline-block;">
+                        <span class="highlight-tag">不定期更新</span> 内容供参考
+                    </div>
+                </div>
+
+                <div class="notice-card">
+                    <div class="notice-title">💡 提示区</div>
+                    <p>本知识库仅为信息整合，不构成购买建议。参与体育彩票请以<a href="https://cn-casl.com" style="color:#946b41; text-decoration:underline; font-weight:500;">中国体育彩票</a>官网公布的最新规则为准。理性购彩，量力而行。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部：场景 + FAQ 摘要 -->
+        <div class="bottom-extra">
+            <div class="scene-box">
+                <h4>🏟️ 适用场景举例</h4>
+                <p>• 想查某款彩票的游戏规则，但不想翻冗长文件<br>
+                • 刚接触竞猜型彩票，需要了解基本术语<br>
+                • 关注公益金提取比例或资助项目<br>
+                • 核对开奖结果前，先了解兑奖须知</p>
+            </div>
+            <div class="scene-box">
+                <h4>❓ 常见疑问摘要</h4>
+                <div class="faq-item">
+                    <span class="faq-q">这里能买彩票吗？</span>
+                    <div class="faq-a">不能。本页面仅提供信息索引，不涉及交易。</div>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-q">信息是否官方？</span>
+                    <div class="faq-a">内容整理自公开资料，建议与 <a href="https://cn-casl.com" style="color:#946b41; text-decoration:underline;">中国体育彩票</a> 官方渠道交叉确认。</div>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-q">多久更新一次？</span>
+                    <div class="faq-a">根据规则变动不定期修订，无固定周期。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 极简脚注，不用复杂装饰 -->
+        <div class="footer-note">
+            — 知识库入口 · 内容供参考 —
+        </div>
+    </div>
+</div>
+</body>
+</html>

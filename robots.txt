@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rupolikas61.github.io/cn-casl-com/sitemap.xml
